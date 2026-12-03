@@ -33,6 +33,12 @@ foreach (['/usługi', '/uslugi', '/services'] as $path) {
 Route::redirect('/contact', '/pl/contact', 301);
 Route::redirect('/blog', '/pl/articles', 301);
 
+Route::get('/etfs', function () {
+    return response()->file(base_path('presentation.html'), [
+        'Content-Type' => 'text/html; charset=UTF-8',
+    ]);
+});
+
 Route::get('/giganci-programowania', [WorkController::class, 'giganciProgramowania']);
 Route::get('/giganci', [WorkController::class, 'giganciProgramowania']);
 Route::get('/g', [WorkController::class, 'giganciProgramowania']);

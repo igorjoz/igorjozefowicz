@@ -39,6 +39,14 @@ Route::get('/etfs', function () {
     ]);
 });
 
+Route::get('/mc-python-wyzwanie', function () {
+    $filename = 'Wyzwanie blokowe.pdf';
+
+    return response()->file(resource_path('documents/'.$filename), [
+        'Content-Type' => 'application/pdf',
+    ])->setContentDisposition('inline', $filename);
+});
+
 Route::get('/giganci-programowania', [WorkController::class, 'giganciProgramowania']);
 Route::get('/giganci', [WorkController::class, 'giganciProgramowania']);
 Route::get('/g', [WorkController::class, 'giganciProgramowania']);

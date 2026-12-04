@@ -4,7 +4,6 @@
     @foreach($s['paragraphs'] as $p)<p>{{ $p }}</p>@endforeach
     <div class="business-cards">@foreach($s['cards'] as $card)<div class="business-card">
         <h3>{{ $card['heading'] }}</h3><p>{{ $card['text'] }}</p>
-        @if(isset($card['solution']))<dl><dt>{{ $ui['businessLabels']['solution'] }}</dt><dd>{{ $card['solution'] }}</dd><dt>{{ $ui['businessLabels']['benefit'] }}</dt><dd>{{ $card['benefit'] }}</dd></dl>@endif
         @if(isset($card['href']))<a class="text-link" href="{{ $card['href'] }}">{{ $card['linkLabel'] }} <span class="link-arrow" aria-hidden="true">↗</span></a>@endif
     </div>@endforeach</div>
 </section>

@@ -8,10 +8,10 @@
       "Publikacje",
       "Kontakt"
     ],
-    "hero": "Aplikacje i automatyzacje dla rozwijających się firm",
-    "intro": "Pomagam małym i średnim firmom usprawniać codzienną pracę, łączyć używane systemy i ograniczać ręczne przepisywanie danych. Projektuję aplikacje biznesowe, integracje i rozwiązania AI dopasowane do konkretnego procesu.",
-    "cta": "Porozmawiajmy o Twojej firmie",
-    "work": "Zobacz realizacje",
+    "hero": "Dane wpisujesz raz. Systemy przekazują je dalej.",
+    "intro": "Łączę narzędzia, których już używacie. Buduję też panele do obsługi zleceń i asystentów AI, którzy szukają odpowiedzi w dokumentach firmy.",
+    "cta": "Opisz mi swój proces",
+    "work": "Zobacz, co zbudowałem",
     "services": "Oferta",
     "projects": "Wybrane realizacje",
     "bio": "O mnie",
@@ -81,17 +81,15 @@
       "Co chcielibyście usprawnić?"
     ],
     "contactPromptsTitle": "Na początek wystarczy kilka zdań",
-    "businessLabels": {
-      "solution": "Przykładowe rozwiązanie",
-      "benefit": "Co może się zmienić"
-    },
     "mlTitle": "LarynxAI — projekt uczenia maszynowego",
     "mlNote": "W zespołowym projekcie LarynxAI pracowałem nad klasyfikatorem obrazów krtani. Korzystałem z modeli głębokiego uczenia i narzędzi do sprawdzania poprawności klasyfikacji.",
     "serviceHeading": "Jak mogę pomóc?",
     "mlLink": "Poznaj mój wkład w LarynxAI",
     "serviceOverview": "Dla kogo jest ta usługa?",
     "bioSummary": "Jestem niezależnym programistą. Programuję od 2018 roku, łącząc aplikacje webowe, integracje i uczenie maszynowe. Pracowałem przy projektach realizowanych w Matysart i uczyłem programowania. Współpracujesz bezpośrednio ze mną — od rozmowy o procesie po wdrożenie rozwiązania.",
-    "aboutLink": "Więcej o moim doświadczeniu"
+    "aboutLink": "Więcej o moim doświadczeniu",
+    "homeContactText": "Opisz jeden proces, który chcesz usprawnić, i napisz, z jakich narzędzi dziś korzystacie.",
+    "homeServicesNote": "Najpierw sprawdzam, czy wystarczy połączyć narzędzia, których już używacie."
   },
   "services": [
     {
@@ -194,31 +192,38 @@
       "slug": "vento",
       "title": "Vento",
       "paragraphs": [
-        "Obsługa internetowej oferty i sprzedaży rozwiązań grzewczych oraz wentylacyjnych.",
-        "Aplikacja biznesowa i sklep internetowy dla firmy z branży ogrzewania i wentylacji.",
-        "Mój udział obejmował prace programistyczne nad aplikacją webową i sklepem oraz integracjami płatności i wyszukiwania.",
-        "Aplikacja Laravel z bazą danych i interfejsem rozwijanym w React oraz integracjami płatności i wyszukiwania.",
-        "Dostarczone funkcje obejmują prezentację oferty, obsługę sklepu oraz integracje płatności i wyszukiwania."
+        "Klienci Vento mogą przeglądać ofertę, wyszukiwać produkty i płacić za zakupy online.",
+        "Vento sprzedaje kominki i inne rozwiązania grzewcze oraz wentylacyjne. Projekt obejmował aplikację biznesową i sklep internetowy.",
+        "Pracowałem nad aplikacją webową i sklepem oraz nad integracjami wyszukiwania Algolia i płatności Przelewy24.",
+        "Algolia obsługiwała wyszukiwanie w katalogu, a Przelewy24 płatności w sklepie. Aplikacja korzystała z Laravel i MySQL, a interfejs rozwijaliśmy w React."
       ],
       "technologies": "Laravel, MySQL, React, Sass, Przelewy24, Algolia",
       "url": "https://www.e-kominki.com/",
       "image": "/storage/projects/vento-logo.svg",
-      "imageAlt": "Vento"
+      "imageAlt": "Vento",
+      "headline": "Vento — sklep z kominkami, wyszukiwaniem i płatnościami online",
+      "screenshot": {
+        "src": "/images/vento-catalog.webp",
+        "alt": "Katalog akcesoriów kominkowych Vento z polem wyszukiwania, filtrami i kartami produktów",
+        "caption": "Publiczny widok sklepu Vento",
+        "width": 1185,
+        "height": 840
+      }
     },
     {
       "slug": "forcen",
       "title": "Forcen",
       "paragraphs": [
-        "Prezentacja usług firmy i udostępnienie odpowiedzi opartych na jej materiałach.",
-        "Realizacja w ramach pracy w Matysart.",
-        "Rozwój strony oraz integracja chatbota z API modelu językowego i kontekstem danych firmy.",
-        "Wyszukiwanie odpowiednich materiałów firmy i przekazywanie ich modelowi jako kontekstu odpowiedzi (RAG).",
-        "Zakres realizacji obejmował integrację modelu językowego z danymi firmy w aplikacji webowej."
+        "Na stronie Forcen chatbot odpowiadał na pytania na podstawie materiałów firmy.",
+        "Projekt powstał w Matysart. Strona przedstawiała usługi Forcen, a chatbot umożliwiał zadawanie pytań o firmę.",
+        "W Matysart rozwijałem stronę i zintegrowałem chatbota z API modelu językowego oraz materiałami Forcen.",
+        "Po otrzymaniu pytania aplikacja wyszukiwała pasujące fragmenty materiałów firmy. Przekazywała je modelowi razem z pytaniem, aby mógł oprzeć na nich odpowiedź. To podejście nazywa się RAG."
       ],
       "technologies": "Laravel, React, Tailwind, LLM API, RAG",
       "url": "https://forcen.pl/",
       "image": "/storage/projects/forcen-logo.svg",
-      "imageAlt": "Forcen"
+      "imageAlt": "Forcen",
+      "headline": "Forcen — chatbot korzystający z materiałów firmy"
     },
     {
       "slug": "larynxai",
@@ -237,45 +242,21 @@
     }
   ],
   "business": {
-    "audience": {
-      "heading": "Dla kogo pracuję?",
-      "intro": "Wspieram przede wszystkim małe i średnie firmy handlowe, dystrybucyjne i usługowe B2B.",
-      "cards": [
-        {
-          "heading": "Handel i dystrybucja",
-          "text": "Obsługa zamówień, portale kontrahentów i przepływ informacji między sprzedażą a zapleczem firmy."
-        },
-        {
-          "heading": "Usługi B2B",
-          "text": "Obsługa zleceń i zgłoszeń, narzędzia dla pracowników oraz panele klientów i raportowanie."
-        },
-        {
-          "heading": "Rozproszona wiedza firmowa",
-          "text": "Informacje w dokumentach i kilku aplikacjach, do których pracownicy potrzebują łatwiejszego dostępu."
-        }
-      ]
-    },
     "problems": {
-      "heading": "Czy te sytuacje znasz ze swojej firmy?",
-      "intro": "",
+      "heading": "Co można usprawnić w codziennej pracy?",
+      "intro": "Pracuję przede wszystkim z małymi i średnimi firmami handlowymi, dystrybucyjnymi i usługowymi B2B.",
       "cards": [
         {
-          "heading": "Te same dane wpisujecie kilka razy",
-          "text": "Pracownicy przenoszą informacje między arkuszami, pocztą i aplikacjami.",
-          "solution": "Połączenie używanych systemów i automatyczny przepływ danych.",
-          "benefit": "Mniej przepisywania danych i mniejsze ryzyko pomyłek."
+          "heading": "Dane trzeba przepisywać",
+          "text": "Zamówienia z poczty lub sklepu można przekazywać bezpośrednio do systemu, w którym obsługuje je zespół."
         },
         {
-          "heading": "Zamówienia i sprawy klientów trudno śledzić",
-          "text": "Informacje o postępie zleceń giną w wiadomościach, a klienci pytają o te same informacje.",
-          "solution": "Wspólny panel obsługi zleceń lub portal dla klientów.",
-          "benefit": "Czytelny status spraw i łatwiejszy dostęp do potrzebnych informacji."
+          "heading": "Status zlecenia ginie w wiadomościach",
+          "text": "Wspólny panel może pokazać zespołowi, na jakim etapie jest zlecenie i kto zajmuje się kolejnym krokiem."
         },
         {
-          "heading": "Odpowiedzi trzeba szukać w wielu miejscach",
-          "text": "Instrukcje, ustalenia i dokumentacja są rozproszone.",
-          "solution": "Uporządkowana baza wiedzy, wyszukiwarka lub asystent AI z odnośnikami do źródeł.",
-          "benefit": "Łatwiejsze odnajdywanie informacji z zachowaniem uprawnień dostępu."
+          "heading": "Odpowiedzi są w kilku miejscach",
+          "text": "Wyszukiwarka lub asystent AI może pomóc znaleźć odpowiedź w instrukcjach i dokumentach dostępnych dla pracownika."
         }
       ]
     },

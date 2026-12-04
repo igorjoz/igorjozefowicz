@@ -5,9 +5,6 @@
     $home = $props['section'] === '';
     $projects = array_values(array_filter($props['sections'], fn ($s) => $s['kind'] === 'project'));
     $remaining = array_values(array_filter($props['sections'], fn ($s) => $s['kind'] !== 'project'));
-    $leadIds = $home ? ['audience', 'problems', 'offerings'] : [];
-    $lead = array_filter($remaining, fn ($s) => in_array($s['id'], $leadIds));
-    $remaining = array_filter($remaining, fn ($s) => ! in_array($s['id'], $leadIds));
     $project = $props['presentation']['project'];
 @endphp
 <div class="studio-site {{ $props['section'] === 'about' ? 'about-page' : '' }}">
@@ -31,22 +28,34 @@
         <section class="studio-hero">
             <div class="hero-copy">
                 <h1>{{ $ui['hero'] }}</h1><p class="hero-intro">{{ $ui['intro'] }}</p>
-                <div class="site-actions"><a class="site-button" href="#contact">{{ $ui['cta'] }}</a><a class="text-link" href="/{{ $props['locale'] }}/projects">{{ $ui['work'] }} <span class="link-arrow" aria-hidden="true">↗</span></a></div>
+                <div class="site-actions"><a class="site-button" href="#contact">{{ $ui['cta'] }}</a><a class="text-link" href="#selected-work">{{ $ui['work'] }}</a></div>
             </div>
         </section>
         @else
-        <section class="page-hero {{ $project ? 'project-detail-hero' : '' }}"><div><p class="site-eyebrow">Igor Józefowicz / {{ $project ? $studio['project'] : 'Web & AI' }}</p><h1>{{ $props['title'] }}</h1>
+        <section class="page-hero {{ $project ? 'project-detail-hero' : '' }} {{ isset($project['headline']) ? 'featured-detail' : '' }}"><div><p class="site-eyebrow">Igor Józefowicz / {{ $project ? $studio['project'] : 'Web & AI' }}</p><h1>{{ $project['headline'] ?? $props['title'] }}</h1>
             @if($props['presentation']['article'])@include('article-dates', ['articleDates' => $props['presentation']['article']])@endif
             @if($project)<p>{{ $project['paragraphs'][0] }}</p><a class="text-link" href="/{{ $props['locale'] }}/projects">← {{ $studio['backProjects'] }}</a>@endif</div>
-            @if($project)<div class="project-detail-image project-{{ $project['slug'] }}"><img src="{{ $project['image'] }}" alt="{{ $project['imageAlt'] }}" width="640" height="360"></div>@endif
+            @if($project)@include('project-media', ['mediaProject' => $project, 'mediaClass' => 'project-detail-image project-'.$project['slug'], 'lazyMedia' => false])@endif
         </section>
         @endif
         @if($props['articleHtml'])<article class="site-article">{!! $props['articleHtml'] !!}</article>@endif
-        @if(count($lead))<div class="studio-sections">@foreach($lead as $s)@include('site-section')@endforeach</div>@endif
         @if(count($projects))
-        <div class="selected-work"><div class="section-heading"><div><p class="site-eyebrow">01 / {{ $studio['selected'] }}</p><h2>{{ $studio['selected'] }}</h2><p>{{ $studio['selectedNote'] }}</p></div>@if($home)<a class="text-link" href="/{{ $props['locale'] }}/projects">{{ $studio['allProjects'] }} <span class="link-arrow" aria-hidden="true">↗</span></a>@endif</div>
+        <section class="selected-work {{ $home ? 'home-work' : '' }}" id="selected-work" aria-labelledby="selected-work-heading">
+            <div class="section-heading">
+                <div><h2 id="selected-work-heading">{{ $studio['selected'] }}</h2>@unless($home)<p>{{ $studio['selectedNote'] }}</p>@endunless</div>
+                @if($home)<a class="text-link" href="/{{ $props['locale'] }}/projects">{{ $studio['allProjects'] }}</a>@endif
+            </div>
             @foreach($projects as $index => $s)
             <section class="project-scene project-{{ $s['id'] }}" id="{{ $s['id'] }}">
+                @if($home)
+                @include('project-media', ['mediaProject' => $s['project'], 'mediaClass' => 'project-visual', 'lazyMedia' => true])
+                <div class="project-copy">
+                    <h3>{{ $s['project']['headline'] ?? $s['heading'] }}</h3>
+                    <p>{{ $s['paragraphs'][0] }}</p>
+                    <div class="project-contribution"><h4>{{ $studio['contribution'] }}</h4><p>{{ $s['project']['paragraphs'][2] }}</p></div>
+                    <a class="text-link" href="{{ $s['links'][0]['href'] }}" aria-label="{{ $studio['readCase'] }} {{ $s['heading'] }}">{{ $studio['readCase'] }}</a>
+                </div>
+                @else
                 <a class="project-visual" href="{{ $s['links'][0]['href'] }}" tabindex="-1" aria-hidden="true"><span class="project-visual-grid"></span><span class="project-number">0{{ $index + 1 }} / {{ $studio['project'] }}</span><img src="{{ $s['image'] }}" alt="" loading="lazy" width="640" height="360"><span class="project-visual-footer"><span>{{ implode(' / ', array_slice(explode(',', $s['project']['technologies']), 0, 3)) }}</span><span>↗</span></span></a>
                 <div class="project-copy"><p class="site-eyebrow">0{{ $index + 1 }} — {{ $studio['project'] }}</p><h3><a href="{{ $s['links'][0]['href'] }}">{{ $s['heading'] }} <span class="link-arrow" aria-hidden="true">↗</span></a></h3>
                     @foreach($s['paragraphs'] as $p)<p>{{ $p }}</p>@endforeach
@@ -54,9 +63,10 @@
                     <div class="technology-list">@foreach(explode(',', $s['project']['technologies']) as $tech)<span>{{ trim($tech) }}</span>@endforeach</div>
                     <a class="text-link" href="{{ $s['links'][0]['href'] }}">{{ $studio['readCase'] }} <span class="link-arrow" aria-hidden="true">↗</span></a>
                 </div>
+                @endif
             </section>
             @endforeach
-        </div>
+        </section>
         @endif
         <div class="studio-sections {{ $project ? 'case-study' : '' }}">
             @foreach($remaining as $s)

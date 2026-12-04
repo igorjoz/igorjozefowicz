@@ -36,7 +36,7 @@ test('portfolio links update React without replacing the document or animated sh
     await visit('#studio-navigation a[href="/pl/projects"]', '/pl/projects');
     expect(await page.evaluate(() => window.__events.filter(event => event[1] === 'content_view' && event[2].page_path === '/pl/projects').length)).toBe(1);
     await visit('.project-copy h3 a[href="/pl/projects/forcen"]', '/pl/projects/forcen');
-    await expect(page.locator('h1')).toHaveText('Forcen');
+    await expect(page.locator('h1')).toHaveText('Forcen — chatbot korzystający z materiałów firmy');
     await visit('.page-hero a[href="/pl/projects"]', '/pl/projects');
     await visit('#studio-navigation a[href="/pl/articles"]', '/pl/articles');
     await visit('.editorial-links a[href="/pl/articles/custom-application"]', '/pl/articles/custom-application');
@@ -112,7 +112,7 @@ test('modified clicks open a native new tab and external links stay native', asy
     await page.goto('/pl');
     await page.locator('.menu-toggle').waitFor({ state: 'attached' });
     const tabPromise = context.waitForEvent('page');
-    await page.locator('.hero-copy a[href="/pl/projects"]').click({ modifiers: ['ControlOrMeta'] });
+    await page.locator('#selected-work .section-heading a[href="/pl/projects"]').click({ modifiers: ['ControlOrMeta'] });
     const tab = await tabPromise;
     await tab.waitForLoadState();
     await expect(tab).toHaveURL(/\/pl\/projects$/);

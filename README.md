@@ -37,15 +37,16 @@ have `status: published` to become public. See [the content roadmap](docs/conten
 for the editorial schedule, fact verification notes and LinkedIn drafts.
 
 The offer addresses growing SMEs, especially B2B trade, distribution and services.
-Home content leads with audience and workflow problems, then three service areas,
-Vento and Forcen, collaboration, process, biography, a compact LarynxAI introduction,
-articles and contact. All three projects remain in the project catalogue.
+The home page opens with a concrete integration benefit, followed by Vento and
+Forcen, three workflow problems and service choices, collaboration, process,
+biography, a compact LarynxAI introduction, articles and direct contact.
+All three projects remain in the project catalogue.
 The two existing service URLs are preserved: applications and system integrations
 share `custom-applications` (automation links to `#automation-details`), while
 practical AI uses `ai-integrations`. Detail pages have distinct content and no
 "read more" links back to themselves.
 
-Locale data groups audience/problem/collaboration cards under `business`, service
+Locale data groups workflow problem and collaboration cards under `business`, service
 entry points under `offerings`, detailed service sections under `services[].details`
 and page SEO overrides under `meta`. `metaTitle` in the Inertia props allows a
 search title distinct from the visible H1. Both React and Blade consume the same
@@ -90,7 +91,9 @@ Normal visits focus the main content; Inertia handles history and scroll restore
 The Blade renderer still serves the initial page and the no-JavaScript fallback.
 
 Inter and Space Grotesk are bundled locally, including Polish glyphs. The hero
-uses a wide offer heading. Pink, cyan and violet background glows and two
+links to the featured projects and direct contact. The featured projects have
+descriptive headlines, with a captioned public storefront screenshot for Vento.
+Pink, cyan and violet background glows and two
 spotlight beams move slowly using CSS transforms; reduced motion freezes them.
 The artistic portrait appears only with the biography on the home and about pages. Its
 responsive WebP variants preserve transparency; CSS fades the lower edge.

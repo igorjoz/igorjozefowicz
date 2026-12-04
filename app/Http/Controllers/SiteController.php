@@ -50,10 +50,8 @@ class SiteController extends Controller
             $sections[] = compact('id', 'heading', 'paragraphs', 'items', 'links', 'image', 'imageAlt', 'kind', 'project', 'cards');
         };
         if ($section === '') {
-            foreach (['audience', 'problems'] as $id) {
-                $content = $data['business'][$id];
-                $add($id, $content['heading'], array_filter([$content['intro']]), kind: 'cards', cards: $content['cards']);
-            }
+            $content = $data['business']['problems'];
+            $add('problems', $content['heading'], [$content['intro']], kind: 'cards', cards: $content['cards']);
         }
         if ($section === '' || $section === 'services') {
             $services = $data['services'];
@@ -72,7 +70,7 @@ class SiteController extends Controller
                 $add('related-project', $ui['studio']['selected'], [], [], [['label' => $related === 'vento' ? 'Vento' : 'Forcen', 'href' => "/$locale/projects/$related"]]);
             } else {
                 $cards = array_map(fn ($offering) => [...$offering, 'href' => "/$locale/services/{$offering['slug']}".(! empty($offering['anchor']) ? '#'.$offering['anchor'] : '')], $data['offerings']);
-                $add('offerings', $ui['serviceHeading'], [$ui['studio']['servicesNote']], kind: 'cards', cards: $cards);
+                $add('offerings', $ui['serviceHeading'], [$section === '' ? $ui['homeServicesNote'] : $ui['studio']['servicesNote']], kind: 'cards', cards: $cards);
             }
         }
         if ($section === '' || $section === 'projects') {
@@ -82,7 +80,8 @@ class SiteController extends Controller
                 abort_if(! $projects, 404);
                 $project = $projects[0];
                 $title = $project['title'];
-                foreach ([1, 0, 2, 3, 4] as $i) {
+                $detailOrder = isset($project['headline']) ? [1, 2, 3] : [1, 0, 2, 3, 4];
+                foreach ($detailOrder as $i) {
                     $add('detail-'.$i, $ui['labels'][$i], [$project['paragraphs'][$i]]);
                 }
                 $add('technologies', $ui['labels'][5], [$project['technologies']], [], [['label' => $ui['labels'][6], 'href' => $project['url']]]);
@@ -129,9 +128,9 @@ class SiteController extends Controller
         if ($slug && ! in_array($section, ['services', 'projects', 'articles'])) {
             abort(404);
         }
-        $add('contact', $ui['contact'], [$ui['contactText']], $ui['contactPrompts'], [['label' => $ui['cta'], 'href' => 'mailto:igor@jozefowicz.pl']]);
+        $add('contact', $ui['contact'], [$section === '' ? $ui['homeContactText'] : $ui['contactText']], $section === '' ? [] : $ui['contactPrompts'], [['label' => $ui['cta'], 'href' => 'mailto:igor@jozefowicz.pl']]);
         if ($section === '') {
-            $order = ['audience' => 0, 'problems' => 1, 'offerings' => 2, 'project' => 3, 'collaboration' => 4, 'process' => 5, 'about' => 6, 'larynxai' => 7, 'articles' => 8, 'contact' => 9];
+            $order = ['project' => 0, 'problems' => 1, 'offerings' => 2, 'collaboration' => 3, 'process' => 4, 'about' => 5, 'larynxai' => 6, 'articles' => 7, 'contact' => 8];
             usort($sections, fn ($a, $b) => ($order[$a['kind']] ?? $order[$a['id']] ?? 2) <=> ($order[$b['kind']] ?? $order[$b['id']] ?? 2));
         }
         $presentation = [

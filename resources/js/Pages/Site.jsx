@@ -8,8 +8,30 @@ import { handleArticleLinkClick } from '@/utils/siteNavigation';
 
 const Arrow = () => <span className="link-arrow" aria-hidden="true">↗</span>;
 
-function Project({ item, index, labels }) {
+function ProjectMedia({ project, className, loading }) {
+    const screenshot = project.screenshot;
+    if (screenshot) return <figure className="project-media">
+        <img src={screenshot.src} alt={screenshot.alt} width={screenshot.width} height={screenshot.height} loading={loading} decoding="async" />
+        <figcaption>{screenshot.caption}</figcaption>
+    </figure>;
+
+    return <div className={className}>
+        <img src={project.image} alt={loading ? '' : project.imageAlt} width="640" height="360" loading={loading} />
+    </div>;
+}
+
+function Project({ item, index, labels, home }) {
     const project = item.project;
+    if (home) return <section className={`project-scene project-${item.id} reveal`} id={item.id}>
+        <ProjectMedia project={project} className="project-visual" loading="lazy" />
+        <div className="project-copy">
+            <h3>{project.headline ?? item.heading}</h3>
+            <p>{item.paragraphs[0]}</p>
+            <div className="project-contribution"><h4>{labels.contribution}</h4><p>{project.paragraphs[2]}</p></div>
+            <SiteLink className="text-link" href={item.links[0].href} aria-label={`${labels.readCase} ${item.heading}`}>{labels.readCase}</SiteLink>
+        </div>
+    </section>;
+
     return <section className={`project-scene project-${item.id} reveal`} id={item.id}>
         <SiteLink className="project-visual" href={item.links[0]?.href} tabIndex={-1} aria-hidden="true">
             <span className="project-visual-grid" />
@@ -33,7 +55,6 @@ function ContentSection({ item: s, ui, onEmail, children, aboutPage = false }) {
         {s.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
         <div className="business-cards">{s.cards.map(card => <div className="business-card" key={card.heading}>
             <h3>{card.heading}</h3><p>{card.text}</p>
-            {card.solution && <dl><dt>{ui.businessLabels.solution}</dt><dd>{card.solution}</dd><dt>{ui.businessLabels.benefit}</dt><dd>{card.benefit}</dd></dl>}
             {card.href && <SiteLink className="text-link" href={card.href}>{card.linkLabel} <Arrow /></SiteLink>}
         </div>)}</div>
     </section>;
@@ -71,9 +92,7 @@ export default function Site({ locale, section, title, metaTitle = title, descri
     const home = !section;
     const projects = sections.filter(item => item.kind === 'project');
     const remaining = sections.filter(item => item.kind !== 'project');
-    const leadIds = home ? ['audience', 'problems', 'offerings'] : [];
-    const lead = remaining.filter(item => leadIds.includes(item.id));
-    const following = remaining.filter(item => !leadIds.includes(item.id));
+    const project = presentation.project;
     const onEmail = () => track('contact_click', { contact_method: 'email', language: locale, page_path: new URL(canonical).pathname });
 
     useEffect(() => {
@@ -120,20 +139,23 @@ export default function Site({ locale, section, title, metaTitle = title, descri
                 <div className="hero-copy">
                     <h1>{ui.hero}</h1>
                     <p className="hero-intro">{ui.intro}</p>
-                    <div className="site-actions"><SiteLink className="site-button" href="#contact">{ui.cta}</SiteLink><SiteLink className="text-link" href={`/${locale}/projects`}>{ui.work}<Arrow /></SiteLink></div>
+                    <div className="site-actions"><SiteLink className="site-button" href="#contact">{ui.cta}</SiteLink><SiteLink className="text-link" href="#selected-work">{ui.work}</SiteLink></div>
                 </div>
-            </section> : <section className={`page-hero ${presentation.project ? 'project-detail-hero' : ''}`}>
-                <div><p className="site-eyebrow">Igor Józefowicz / {presentation.project ? labels.project : 'Web & AI'}</p><h1>{title}</h1>
+            </section> : <section className={`page-hero ${project ? 'project-detail-hero' : ''} ${project?.headline ? 'featured-detail' : ''}`}>
+                <div><p className="site-eyebrow">Igor Józefowicz / {project ? labels.project : 'Web & AI'}</p><h1>{project?.headline ?? title}</h1>
                 {presentation.article && <ArticleDates article={presentation.article} labels={labels} />}
-                {presentation.project && <><p>{presentation.project.paragraphs[0]}</p><SiteLink className="text-link" href={`/${locale}/projects`}>← {labels.backProjects}</SiteLink></>}</div>
-                {presentation.project && <div className={`project-detail-image project-${presentation.project.slug}`}><img src={presentation.project.image} alt={presentation.project.imageAlt} width="640" height="360" /></div>}
+                {project && <><p>{project.paragraphs[0]}</p><SiteLink className="text-link" href={`/${locale}/projects`}>← {labels.backProjects}</SiteLink></>}</div>
+                {project && <ProjectMedia project={project} className={`project-detail-image project-${project.slug}`} />}
             </section>}
             {articleHtml && <article className="site-article" onClick={handleArticleLinkClick} dangerouslySetInnerHTML={{ __html: articleHtml }} />}
-            {lead.length > 0 && <div className="studio-sections">{lead.map(item => <ContentSection key={item.id} item={item} ui={ui} onEmail={onEmail} />)}</div>}
-            {projects.length > 0 && <div className="selected-work"><div className="section-heading"><div><p className="site-eyebrow">01 / {labels.selected}</p><h2>{labels.selected}</h2><p>{labels.selectedNote}</p></div>{home && <SiteLink className="text-link" href={`/${locale}/projects`}>{labels.allProjects}<Arrow /></SiteLink>}</div>
-                {projects.map((item, index) => <Project key={item.id} item={item} index={index} labels={labels} />)}
-            </div>}
-            <div className={`studio-sections ${presentation.project ? 'case-study' : ''}`}>{following.map(item => <ContentSection key={item.id} item={item} ui={ui} onEmail={onEmail} aboutPage={section === 'about'}>
+            {projects.length > 0 && <section className={`selected-work ${home ? 'home-work' : ''}`} id="selected-work" aria-labelledby="selected-work-heading">
+                <div className="section-heading">
+                    <div><h2 id="selected-work-heading">{labels.selected}</h2>{!home && <p>{labels.selectedNote}</p>}</div>
+                    {home && <SiteLink className="text-link" href={`/${locale}/projects`}>{labels.allProjects}</SiteLink>}
+                </div>
+                {projects.map((item, index) => <Project key={item.id} item={item} index={index} labels={labels} home={home} />)}
+            </section>}
+            <div className={`studio-sections ${project ? 'case-study' : ''}`}>{remaining.map(item => <ContentSection key={item.id} item={item} ui={ui} onEmail={onEmail} aboutPage={section === 'about'}>
                 <div className="copy-email"><button type="button" onClick={copy}>{labels.copy}<span aria-hidden="true"> ⧉</span></button><span role="status">{copyStatus}</span></div>
             </ContentSection>)}</div>
     </>;

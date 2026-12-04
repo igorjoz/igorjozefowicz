@@ -20,25 +20,37 @@ class IndexPageTest extends TestCase
         foreach (['pl', 'en'] as $locale) {
             $response = $this->get('/'.$locale);
             $response->assertOk()->assertSee('<html lang="'.$locale.'">', false)
-                ->assertSee('<h1>'.($locale === 'pl' ? 'Aplikacje i automatyzacje' : 'Business applications and automation'), false)->assertSee('rel="canonical"', false)
+                ->assertSee('<h1>'.($locale === 'pl' ? 'Dane wpisujesz raz. Systemy przekazują je dalej.' : 'Enter data once. Let your systems share it.').'</h1>', false)->assertSee('rel="canonical"', false)
                 ->assertSee('hreflang="pl"', false)->assertSee('hreflang="en"', false)
                 ->assertSee('mailto:igor@jozefowicz.pl', false);
             $response->assertInertia(fn (Assert $page) => $page->component('Site')->where('locale', $locale));
         }
     }
 
-    public function test_home_explains_business_needs_before_showing_relevant_work(): void
+    public function test_home_shows_relevant_work_before_the_offer(): void
     {
         $this->withoutVite();
         foreach (['pl', 'en'] as $locale) {
             $this->get('/'.$locale)->assertOk()
-                ->assertSeeInOrder(['id="audience"', 'id="problems"', 'id="offerings"', 'id="vento"', 'id="forcen"', 'id="collaboration"', 'id="process"', 'id="about"', 'id="larynxai"', 'id="articles"', 'id="contact"'], false)
+                ->assertSeeInOrder(['href="#contact"', 'href="#selected-work"', 'id="selected-work"', 'id="vento"', 'id="forcen"', 'id="problems"', 'id="offerings"', 'id="collaboration"', 'id="process"', 'id="about"', 'id="larynxai"', 'id="articles"', 'id="contact"'], false)
                 ->assertDontSee('class="hero-mark"', false)
+                ->assertDontSee('class="technology-list"', false)
                 ->assertSee('/images/igor-portrait-640.webp', false)
                 ->assertDontSee('/images/sculpture.svg', false)
-                ->assertInertia(fn (Assert $page) => $page->where('presentation.view', 'home')->where('sections.0.kind', 'cards')->where('sections.0.id', 'audience'));
-            $this->get('/'.$locale.'/projects/forcen')->assertOk()
-                ->assertInertia(fn (Assert $page) => $page->where('presentation.view', 'project-detail')->where('presentation.project.slug', 'forcen'));
+                ->assertInertia(fn (Assert $page) => $page->where('presentation.view', 'home')->where('sections.0.kind', 'project')->where('sections.0.id', 'vento')->where('sections.2.id', 'problems'));
+        }
+    }
+
+    public function test_featured_project_pages_show_the_scope_and_implementation(): void
+    {
+        $this->withoutVite();
+        foreach (['pl', 'en'] as $locale) {
+            foreach (['vento' => ['Algolia', 'Przelewy24'], 'forcen' => ['Matysart', 'RAG']] as $slug => $details) {
+                $this->get("/$locale/projects/$slug")->assertOk()
+                    ->assertSeeInOrder($details)
+                    ->assertDontSee('id="detail-4"', false)
+                    ->assertInertia(fn (Assert $page) => $page->where('presentation.view', 'project-detail')->where('presentation.project.slug', $slug)->has('presentation.project.headline'));
+            }
         }
     }
 

@@ -87,7 +87,7 @@ class SiteController extends Controller
                 $add('technologies', $ui['labels'][5], [$project['technologies']], [], [['label' => $ui['labels'][6], 'href' => $project['url']]]);
             } else {
                 foreach ($projects as $project) {
-                    if ($section === '' && $project['slug'] === 'forcen') {
+                    if ($section === '' && in_array($project['slug'], ['forcen', 'maturainformatyka'])) {
                         continue;
                     }
                     if ($section === '' && $project['slug'] === 'larynxai') {
@@ -173,7 +173,7 @@ class SiteController extends Controller
 
     public function sitemap()
     {
-        $paths = ['', '/services', '/services/custom-applications', '/services/ai-integrations', '/projects', '/projects/webeter', '/projects/vento', '/projects/promptlab', '/projects/forcen', '/projects/larynxai', '/about', '/articles', '/contact'];
+        $paths = ['', '/services', '/services/custom-applications', '/services/ai-integrations', '/projects', '/projects/webeter', '/projects/vento', '/projects/promptlab', '/projects/maturainformatyka', '/projects/forcen', '/projects/larynxai', '/about', '/articles', '/contact'];
         foreach (self::articles('pl') as $article) {
             $paths[] = '/articles/'.$article['slug'];
         }

@@ -255,6 +255,28 @@
       }
     },
     {
+      "slug": "maturainformatyka",
+      "title": "Matura z informatyki",
+      "paragraphs": [
+        "Matura z informatyki helps students prepare for the advanced computer science matura, the Polish secondary-school final exam, with a task bank, an archive of past papers, a 2027 exam guide and one-to-one lessons.",
+        "It is my own project, where I combine tutoring with free study materials. Students find programming in Python and C++, algorithms, Excel, SQL and Access databases and computer science theory in one place.",
+        "I designed and built the whole site: a bank of 154 tasks filtered by topic, difficulty and year, an archive of 48 exam sets since 2005 with marking guidelines and task data, a map of 39 skills for self-assessment, and interactive lessons that walk through a solution step by step.",
+        "In practice exercises, Python code runs in the browser with Pyodide and SQL queries with sql.js, in separate web workers and without a custom backend. Astro generates static HTML and React handles the interactive parts. Python scripts validate the task catalog and the exam archive on every build, and Playwright tests cover filtering, downloads, responsive layouts, keyboard access and behavior without JavaScript."
+      ],
+      "technologies": "Astro, React, TypeScript, Pyodide, sql.js, CodeMirror, Python, Playwright, Docker",
+      "url": "https://maturainformatyka.com/",
+      "image": "/images/maturainformatyka-home.webp",
+      "imageAlt": "Matura z informatyki",
+      "headline": "Matura z informatyki — a task bank and prep for the computer science matura",
+      "screenshot": {
+        "src": "/images/maturainformatyka-home.webp",
+        "alt": "The Matura z informatyki home page with the headline “Matura z informatyki. Przygotowanie z planem.” and a button to book a free call",
+        "caption": "The Matura z informatyki home page",
+        "width": 1600,
+        "height": 690
+      }
+    },
+    {
       "slug": "forcen",
       "title": "Forcen",
       "paragraphs": [

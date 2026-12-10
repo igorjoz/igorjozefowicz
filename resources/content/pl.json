@@ -255,6 +255,28 @@
       }
     },
     {
+      "slug": "maturainformatyka",
+      "title": "Matura z informatyki",
+      "paragraphs": [
+        "Matura z informatyki to serwis do przygotowania do rozszerzonej matury z informatyki: bank zadań, archiwum arkuszy, przewodnik po maturze 2027 i lekcje indywidualne.",
+        "To mój własny projekt, w którym łączę korepetycje z materiałami dostępnymi za darmo. Uczeń znajduje w jednym miejscu programowanie w Pythonie i C++, algorytmikę, Excel, bazy danych SQL i Access oraz teorię informatyki.",
+        "Zaprojektowałem i zbudowałem cały serwis: bank 154 zadań z filtrami według działu, poziomu i roku, archiwum 48 zestawów arkuszy od 2005 roku z zasadami oceniania i danymi do zadań, mapę 39 umiejętności do samodzielnej oceny oraz interaktywne lekcje pokazujące rozwiązanie krok po kroku.",
+        "W treningach kod w Pythonie uruchamia się w przeglądarce dzięki Pyodide, a zapytania SQL dzięki sql.js, w osobnych web workerach i bez własnego backendu. Astro generuje statyczny HTML, a React obsługuje interaktywne elementy. Skrypty w Pythonie sprawdzają katalog zadań i archiwum arkuszy przy każdym buildzie, a testy Playwright obejmują filtrowanie, pobieranie plików, responsywność, dostępność z klawiatury i działanie bez JavaScriptu."
+      ],
+      "technologies": "Astro, React, TypeScript, Pyodide, sql.js, CodeMirror, Python, Playwright, Docker",
+      "url": "https://maturainformatyka.com/",
+      "image": "/images/maturainformatyka-home.webp",
+      "imageAlt": "Matura z informatyki",
+      "headline": "Matura z informatyki — bank zadań i przygotowanie do matury z informatyki",
+      "screenshot": {
+        "src": "/images/maturainformatyka-home.webp",
+        "alt": "Strona główna serwisu Matura z informatyki z nagłówkiem „Matura z informatyki. Przygotowanie z planem.” i przyciskiem umówienia bezpłatnej rozmowy",
+        "caption": "Strona główna serwisu Matura z informatyki",
+        "width": 1600,
+        "height": 690
+      }
+    },
+    {
       "slug": "forcen",
       "title": "Forcen",
       "paragraphs": [

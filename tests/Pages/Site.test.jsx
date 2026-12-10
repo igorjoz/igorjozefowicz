@@ -67,7 +67,7 @@ describe('Bilingual site', () => {
     it.each(['pl', 'en'])('shows featured work before business needs and direct contact in %s', locale => {
         const content = locale === 'pl' ? pl : en;
         const data = props(locale);
-        const [vento] = content.projects;
+        const vento = content.projects.find(project => project.slug === 'vento');
         const problems = { id: 'problems', kind: 'cards', ...content.business.problems, paragraphs: [] };
         const project = { id: vento.slug, kind: 'project', heading: vento.title, paragraphs: [vento.paragraphs[0]], links: [{ href: `/${locale}/projects/vento` }], project: vento };
         const contact = { ...data.sections[0], paragraphs: [content.ui.homeContactText] };

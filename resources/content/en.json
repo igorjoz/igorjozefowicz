@@ -189,6 +189,28 @@
   ],
   "projects": [
     {
+      "slug": "webeter",
+      "title": "Webeter",
+      "paragraphs": [
+        "Webeter brings calendar, tasks, weather, commutes and workouts together, suggests what to do and when, and explains every recommendation.",
+        "Webeter is my own product for planning work, study, training and everyday errands in one place. It syncs with Google Calendar and Google Tasks and is currently in private alpha.",
+        "I designed and built the whole application: the day view and calendar, commute planning with weather along the route, a training planner with FIT, TCX and GPX import, and Eter, the built-in AI assistant.",
+        "Eter works through typed tools and changes data only after the user approves it. A Data Policy Engine decides which data may reach the model, and the app works fully without AI. The application uses Laravel and React with Inertia and TypeScript, and the code is covered by Pest, Vitest and Playwright tests."
+      ],
+      "technologies": "Laravel, React, TypeScript, Inertia, Tailwind, MariaDB, Docker, OpenAI API",
+      "url": "https://webeter.com/",
+      "image": "/images/webeter-today.webp",
+      "imageAlt": "Webeter",
+      "headline": "Webeter — a day planner with a privacy-aware AI assistant",
+      "screenshot": {
+        "src": "/images/webeter-today.webp",
+        "alt": "Webeter’s Today view with tomorrow’s events, the weather forecast and a timeline of the day",
+        "caption": "The Today view in Webeter",
+        "width": 1600,
+        "height": 907
+      }
+    },
+    {
       "slug": "vento",
       "title": "Vento",
       "paragraphs": [
@@ -208,6 +230,28 @@
         "caption": "Public view of the Vento store",
         "width": 1185,
         "height": 840
+      }
+    },
+    {
+      "slug": "promptlab",
+      "title": "PromptLab",
+      "paragraphs": [
+        "In PromptLab, students attack a deliberately vulnerable shop chatbot and see how prompt injection works.",
+        "PromptLab is a lab for lessons on the security of applications that use language models. All shop data is fictional, and each lesson run works in an isolated environment.",
+        "I designed and built the lab: missions ranging from weak prompt-based protection and indirect prompt injection to system prompt leaks, IDOR and SQL injection, scoring with a leaderboard, and the instructor panel.",
+        "The instructor opens missions, pauses the lesson, changes the model and budget, and follows prompts, tool calls and SQL queries. Students earn points only after they name the cause of the vulnerability and how to fix it, and the system confirms the technical trace of the attack. The integration uses the OpenAI Responses API."
+      ],
+      "technologies": "Laravel, React, TypeScript, Inertia, Tailwind, OpenAI API, Docker",
+      "url": "https://igorjozef.com/",
+      "image": "/images/promptlab-lesson-control.webp",
+      "imageAlt": "PromptLab",
+      "headline": "PromptLab — a hands-on prompt injection lab",
+      "screenshot": {
+        "src": "/images/promptlab-lesson-control.webp",
+        "alt": "The PromptLab lesson control panel with pause and leaderboard buttons, model selection, budget and a list of missions",
+        "caption": "The instructor panel in PromptLab",
+        "width": 1600,
+        "height": 918
       }
     },
     {

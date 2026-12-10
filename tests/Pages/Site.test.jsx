@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 vi.mock('@inertiajs/react', () => ({
     Head: ({ children }) => <>{children}</>,
@@ -23,12 +23,38 @@ describe('Bilingual site', () => {
     });
     it('tracks an email click without treating it as a submitted enquiry', () => {
         window.gtag = vi.fn();
+        window.analyticsLoaded = true;
         render(<RenderedSite {...props('pl')} />);
         expect(window.gtag).toHaveBeenCalledWith('event', 'content_view', expect.objectContaining({ content_type: 'services', language: 'pl' }));
         const email = screen.getAllByRole('link', { name: 'igor@jozefowicz.pl' })[0];
         email.addEventListener('click', event => event.preventDefault(), { once: true });
         fireEvent.click(email);
         expect(window.gtag).toHaveBeenCalledWith('event', 'contact_click', expect.objectContaining({ contact_method: 'email', language: 'pl' }));
+        delete window.gtag;
+        delete window.analyticsLoaded;
+    });
+    it('asks for analytics consent with equal choices and remembers the answer', () => {
+        window.localStorage.clear();
+        window.loadAnalytics = vi.fn();
+        const { unmount } = render(<RenderedSite {...props('pl')} />);
+        const banner = screen.getByRole('region', { name: pl.ui.studio.consentTitle });
+        expect(within(banner).getByRole('link', { name: pl.ui.studio.privacy })).toHaveAttribute('href', '/pl/privacy#cookies');
+        fireEvent.click(screen.getByRole('button', { name: pl.ui.studio.consentAccept }));
+        expect(window.loadAnalytics).toHaveBeenCalled();
+        expect(window.localStorage.getItem('cookie-consent')).toBe('granted');
+        expect(screen.queryByRole('region', { name: pl.ui.studio.consentTitle })).toBeNull();
+        unmount();
+        render(<RenderedSite {...props('pl')} />);
+        expect(screen.queryByRole('region', { name: pl.ui.studio.consentTitle })).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: pl.ui.studio.cookieSettings }));
+        fireEvent.click(screen.getByRole('button', { name: pl.ui.studio.consentReject }));
+        expect(window.localStorage.getItem('cookie-consent')).toBe('denied');
+        delete window.loadAnalytics;
+    });
+    it('does not send events before consent', () => {
+        window.gtag = vi.fn();
+        render(<RenderedSite {...props('pl')} />);
+        expect(window.gtag).not.toHaveBeenCalled();
         delete window.gtag;
     });
     it('opens the mobile navigation and restores focus on Escape', () => {

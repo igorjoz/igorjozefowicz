@@ -73,6 +73,12 @@
       "portraitAlt": "Artystyczny portret Igora Józefowicza",
       "published": "Opublikowano",
       "updated": "Zaktualizowano",
+      "privacy": "Polityka prywatności",
+      "cookieSettings": "Ustawienia cookies",
+      "consentTitle": "Pliki cookies i statystyki",
+      "consentText": "Za Twoją zgodą korzystam z Google Analytics, żeby sprawdzać, które treści są przydatne. Bez zgody statystyki się nie uruchamiają, a strona działa tak samo.",
+      "consentAccept": "Akceptuję statystyki",
+      "consentReject": "Odrzucam",
       "testimonialEyebrow": "Rekomendacja z LinkedIn",
       "testimonialSource": "Zobacz rekomendację na LinkedIn"
     },
@@ -384,6 +390,10 @@
     "services": {
       "title": "Aplikacje biznesowe, automatyzacje i AI — oferta",
       "description": "Dedykowane aplikacje dla firm, automatyzacja procesów i integracje systemów. Zobacz zakres usług i sposób współpracy."
+    },
+    "privacy": {
+      "title": "Polityka prywatności i cookies",
+      "description": "Jakie dane przetwarza strona, jak działają pliki cookies i Google Analytics oraz jakie masz prawa."
     }
   },
   "testimonials": [
@@ -441,6 +451,77 @@
         "title": "Informatyka — inżynier",
         "org": "Politechnika Gdańska",
         "text": ""
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Polityka prywatności",
+    "sections": [
+      {
+        "id": "controller",
+        "heading": "Administrator danych",
+        "paragraphs": [
+          "Administratorem danych osobowych jest Igor Józefowicz. W sprawach dotyczących danych osobowych napisz na adres igor@jozefowicz.pl."
+        ],
+        "items": []
+      },
+      {
+        "id": "email",
+        "heading": "Kontakt e-mailowy",
+        "paragraphs": [
+          "Jeśli napiszesz do mnie, przetwarzam dane z wiadomości: adres e-mail, imię i nazwisko, nazwę firmy i inne informacje, które podasz. Robię to, żeby odpowiedzieć na pytanie i rozmawiać o ewentualnej współpracy (art. 6 ust. 1 lit. b i f RODO).",
+          "Korespondencję przechowuję przez czas rozmów i współpracy, a później do upływu terminów przedawnienia roszczeń lub obowiązków wynikających z przepisów."
+        ],
+        "items": []
+      },
+      {
+        "id": "cookies",
+        "heading": "Pliki cookies i Google Analytics",
+        "paragraphs": [
+          "Strona używa niezbędnych ciasteczek technicznych: ciasteczka sesji i XSRF-TOKEN. Zapewniają poprawne i bezpieczne działanie serwisu, nie służą do śledzenia i nie wymagają zgody.",
+          "Google Analytics 4 uruchamia się tylko po kliknięciu „Akceptuję statystyki” (art. 6 ust. 1 lit. a RODO). Wtedy Google ustawia ciasteczka _ga i _ga_LMN39KC4VT, ważne do 2 lat, i zbiera informacje o odwiedzonych stronach, urządzeniu, przybliżonej lokalizacji oraz kliknięciach w adres e-mail. Dostawcą usługi jest Google Ireland Limited. Dane mogą być przekazywane do Google LLC w USA na podstawie EU-US Data Privacy Framework.",
+          "Twój wybór zapisuję w pamięci przeglądarki (localStorage). Możesz go zmienić w każdej chwili przyciskiem „Ustawienia cookies” w stopce. Cofnięcie zgody nie wpływa na zgodność z prawem wcześniejszego przetwarzania."
+        ],
+        "items": []
+      },
+      {
+        "id": "logs",
+        "heading": "Logi serwera",
+        "paragraphs": [
+          "Serwer, na którym działa strona, może zapisywać w logach adres IP, datę i godzinę żądania, adres podstrony oraz informacje o przeglądarce. Służą one bezpieczeństwu i diagnozowaniu błędów (art. 6 ust. 1 lit. f RODO) i są usuwane po krótkim czasie."
+        ],
+        "items": []
+      },
+      {
+        "id": "recipients",
+        "heading": "Odbiorcy danych",
+        "paragraphs": [
+          "Dane mogą trafiać do podmiotów, które technicznie obsługują stronę i pocztę: dostawcy hostingu, dostawcy poczty e-mail oraz — po wyrażeniu zgody — Google. Nie sprzedaję danych i nie używam ich do reklam."
+        ],
+        "items": []
+      },
+      {
+        "id": "rights",
+        "heading": "Twoje prawa",
+        "paragraphs": [
+          "Masz prawo do:"
+        ],
+        "items": [
+          "dostępu do swoich danych i otrzymania ich kopii,",
+          "sprostowania, usunięcia lub ograniczenia przetwarzania,",
+          "przenoszenia danych,",
+          "sprzeciwu wobec przetwarzania opartego na prawnie uzasadnionym interesie,",
+          "cofnięcia zgody w dowolnym momencie,",
+          "wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych."
+        ]
+      },
+      {
+        "id": "changes",
+        "heading": "Zmiany polityki",
+        "paragraphs": [
+          "Gdy zmieni się sposób przetwarzania danych, zaktualizuję tę stronę. Ostatnia aktualizacja: 11 grudnia 2026 r."
+        ],
+        "items": []
       }
     ]
   }

@@ -2,13 +2,23 @@
 <html lang="{{ $page['props']['locale'] ?? 'en' }}">
 
 <head>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LMN39KC4VT"></script>
+    {{-- Google Analytics loads only after consent; the choice lives in localStorage (see privacy policy). --}}
     <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-LMN39KC4VT');
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+    window.loadAnalytics = function () {
+        if (window.analyticsLoaded) return;
+        window.analyticsLoaded = true;
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-LMN39KC4VT';
+        document.head.appendChild(script);
+        gtag('js', new Date());
+        gtag('config', 'G-LMN39KC4VT');
+    };
+    try { if (localStorage.getItem('cookie-consent') === 'granted') window.loadAnalytics(); } catch (e) {}
     </script>
 
     <meta charset="UTF-8">

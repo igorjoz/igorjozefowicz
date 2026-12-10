@@ -7,7 +7,7 @@
     $remaining = array_values(array_filter($props['sections'], fn ($s) => $s['kind'] !== 'project'));
     $project = $props['presentation']['project'];
 @endphp
-<div class="studio-site {{ $props['section'] === 'about' ? 'about-page' : '' }}">
+<div class="studio-site {{ $props['section'] === 'about' ? 'about-page' : '' }} {{ $props['section'] === 'privacy' ? 'privacy-page' : '' }}">
     <a class="skip-link" href="#main">{{ $studio['skip'] }}</a>
     <header class="site-header"><div class="site-shell header-inner">
         <a class="site-brand" href="/{{ $props['locale'] }}" aria-label="Igor Józefowicz"><img class="site-brand-logo" src="/images/logo-igorjoz.svg" alt="" width="32" height="32"><span>Igor Józefowicz<small>Software Engineer · Web & AI</small></span></a>
@@ -74,5 +74,5 @@
             @endforeach
         </div>
     </main>
-    <footer class="site-shell site-footer"><a href="/{{ $props['locale'] }}">© {{ date('Y') }} Igor Józefowicz</a><span>{{ $studio['footer'] }}</span><a href="mailto:igor@jozefowicz.pl">igor@jozefowicz.pl <span class="link-arrow" aria-hidden="true">↗</span></a></footer>
+    <footer class="site-shell site-footer"><a href="/{{ $props['locale'] }}">© {{ date('Y') }} Igor Józefowicz</a><span>{{ $studio['footer'] }}</span><span class="footer-legal"><a href="/{{ $props['locale'] }}/privacy" @if($props['section'] === 'privacy') aria-current="page" @endif>{{ $studio['privacy'] }}</a></span><a href="mailto:igor@jozefowicz.pl">igor@jozefowicz.pl <span class="link-arrow" aria-hidden="true">↗</span></a></footer>
 </div>

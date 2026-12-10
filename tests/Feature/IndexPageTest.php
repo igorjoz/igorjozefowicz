@@ -85,7 +85,7 @@ class IndexPageTest extends TestCase
     {
         $this->withoutVite();
         foreach (['pl', 'en'] as $locale) {
-            foreach (['services', 'services/custom-applications', 'services/ai-integrations', 'projects', 'projects/webeter', 'projects/vento', 'projects/promptlab', 'projects/maturainformatyka', 'projects/forcen', 'projects/larynxai', 'about', 'contact', 'articles', 'articles/custom-application', 'articles/business-system-integrations'] as $path) {
+            foreach (['services', 'services/custom-applications', 'services/ai-integrations', 'projects', 'projects/webeter', 'projects/vento', 'projects/promptlab', 'projects/maturainformatyka', 'projects/forcen', 'projects/larynxai', 'about', 'contact', 'privacy', 'articles', 'articles/custom-application', 'articles/business-system-integrations'] as $path) {
                 $this->get("/$locale/$path")->assertOk()->assertSee("/$locale/services");
             }
         }
@@ -119,6 +119,24 @@ class IndexPageTest extends TestCase
         $this->get('/de')->assertNotFound();
     }
 
+    public function test_privacy_policy_is_linked_and_analytics_waits_for_consent(): void
+    {
+        $this->withoutVite();
+        foreach (['pl', 'en'] as $locale) {
+            $content = json_decode(file_get_contents(resource_path("content/$locale.json")), true);
+            $this->get("/$locale")->assertOk()
+                ->assertSee('href="/'.$locale.'/privacy"', false)
+                ->assertDontSee('<script async src="https://www.googletagmanager.com', false)
+                ->assertSee("analytics_storage: 'denied'", false);
+            $this->get("/$locale/privacy")->assertOk()
+                ->assertSee('<h1>'.e($content['privacy']['title']).'</h1>', false)
+                ->assertSeeInOrder(['id="controller"', 'id="email"', 'id="cookies"', 'id="rights"'], false)
+                ->assertSee('_ga_LMN39KC4VT')
+                ->assertDontSee('id="contact"', false)
+                ->assertInertia(fn (Assert $page) => $page->where('description', $content['meta']['privacy']['description']));
+        }
+    }
+
     public function test_recommendation_experience_and_collaboration_intro_are_shown(): void
     {
         $this->withoutVite();
@@ -139,7 +157,7 @@ class IndexPageTest extends TestCase
     {
         $response = $this->get('/sitemap.xml');
         $response->assertOk()->assertHeader('Content-Type', 'application/xml')
-            ->assertSee('/pl/projects/vento')->assertSee('/en/articles/custom-application')
+            ->assertSee('/pl/projects/vento')->assertSee('/en/privacy')->assertSee('/en/articles/custom-application')
             ->assertDontSee('company-ai-assistant')->assertDontSee('first-ai-pilot');
         $this->assertNotFalse(simplexml_load_string($response->getContent()));
     }

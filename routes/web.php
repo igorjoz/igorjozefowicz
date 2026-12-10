@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/sitemap.xml', [\App\Http\Controllers\SiteController::class, 'sitemap']);
 Route::get('/{locale}/{section?}/{slug?}', [\App\Http\Controllers\SiteController::class, 'show'])
     ->where('locale', 'pl|en')
-    ->where('section', 'services|projects|about|articles|contact')
+    ->where('section', 'services|projects|about|articles|contact|privacy')
     ->name('site.show');
 
 foreach (['/', '/strona-główna', '/strona-glowna', '/index', '/home', '/home-page'] as $path) {

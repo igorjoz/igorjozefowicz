@@ -43,8 +43,12 @@ class SiteController extends Controller
         $ui = $data['ui'];
         $articles = self::articles($locale);
         $nav = ['', 'services', 'projects', 'about', 'articles', 'contact'];
-        abort_unless(in_array($section, $nav, true), 404);
-        $title = $section === '' ? $ui['hero'] : $ui['nav'][array_search($section, $nav)];
+        abort_unless(in_array($section, [...$nav, 'privacy'], true), 404);
+        $title = match ($section) {
+            '' => $ui['hero'],
+            'privacy' => $data['privacy']['title'],
+            default => $ui['nav'][array_search($section, $nav)],
+        };
         $sections = [];
         $add = function ($id, $heading, $paragraphs = [], $items = [], $links = [], $image = null, $imageAlt = null, $kind = 'text', $project = null, $cards = []) use (&$sections) {
             $sections[] = compact('id', 'heading', 'paragraphs', 'items', 'links', 'image', 'imageAlt', 'kind', 'project', 'cards');
@@ -122,6 +126,11 @@ class SiteController extends Controller
         if (in_array($section, ['', 'services', 'about'], true)) {
             $add('testimonial', $ui['testimonialsTitle'], kind: 'testimonial', cards: $data['testimonials']);
         }
+        if ($section === 'privacy') {
+            foreach ($data['privacy']['sections'] as $part) {
+                $add($part['id'], $part['heading'], $part['paragraphs'], $part['items']);
+            }
+        }
         $articleHtml = null;
         $articleMetadata = null;
         if ($section === '' || $section === 'articles') {
@@ -139,7 +148,9 @@ class SiteController extends Controller
         if ($slug && ! in_array($section, ['services', 'projects', 'articles'])) {
             abort(404);
         }
-        $add('contact', $ui['contact'], [$section === '' ? $ui['homeContactText'] : $ui['contactText']], $section === '' ? [] : $ui['contactPrompts'], [['label' => $ui['cta'], 'href' => 'mailto:igor@jozefowicz.pl']]);
+        if ($section !== 'privacy') {
+            $add('contact', $ui['contact'], [$section === '' ? $ui['homeContactText'] : $ui['contactText']], $section === '' ? [] : $ui['contactPrompts'], [['label' => $ui['cta'], 'href' => 'mailto:igor@jozefowicz.pl']]);
+        }
         if ($section === '') {
             $order = ['project' => 0, 'problems' => 1, 'offerings' => 2, 'collaboration' => 3, 'testimonial' => 4, 'process' => 5, 'about' => 6, 'larynxai' => 7, 'articles' => 8, 'contact' => 9];
             usort($sections, fn ($a, $b) => ($order[$a['kind']] ?? $order[$a['id']] ?? 2) <=> ($order[$b['kind']] ?? $order[$b['id']] ?? 2));
@@ -181,7 +192,7 @@ class SiteController extends Controller
 
     public function sitemap()
     {
-        $paths = ['', '/services', '/services/custom-applications', '/services/ai-integrations', '/projects', '/projects/webeter', '/projects/vento', '/projects/promptlab', '/projects/maturainformatyka', '/projects/forcen', '/projects/larynxai', '/about', '/articles', '/contact'];
+        $paths = ['', '/services', '/services/custom-applications', '/services/ai-integrations', '/projects', '/projects/webeter', '/projects/vento', '/projects/promptlab', '/projects/maturainformatyka', '/projects/forcen', '/projects/larynxai', '/about', '/articles', '/contact', '/privacy'];
         foreach (self::articles('pl') as $article) {
             $paths[] = '/articles/'.$article['slug'];
         }

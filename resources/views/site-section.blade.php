@@ -7,6 +7,28 @@
         @if(isset($card['href']))<a class="text-link" href="{{ $card['href'] }}">{{ $card['linkLabel'] }} <span class="link-arrow" aria-hidden="true">↗</span></a>@endif
     </div>@endforeach</div>
 </section>
+@elseif($s['kind'] === 'testimonial')
+<section class="studio-section section-testimonial" id="{{ $s['id'] }}">
+    <p class="site-eyebrow">{{ $studio['testimonialEyebrow'] }}</p>
+    <h2>{{ $s['heading'] }}</h2>
+    @foreach($s['cards'] as $card)<figure class="testimonial">
+        <blockquote>@foreach($card['quote'] as $p)<p>{{ $p }}</p>@endforeach</blockquote>
+        <figcaption>
+            <strong>{{ $card['author'] }}</strong>
+            <span>{{ $card['role'] }} · {{ $card['relation'] }}</span>
+            <span>{{ $card['date'] }}@if($card['note']) · {{ $card['note'] }}@endif</span>
+            <a class="text-link" href="{{ $card['href'] }}">{{ $studio['testimonialSource'] }} <span class="link-arrow" aria-hidden="true">↗</span></a>
+        </figcaption>
+    </figure>@endforeach
+</section>
+@elseif($s['kind'] === 'timeline')
+<section class="studio-section section-timeline section-{{ $s['id'] }}" id="{{ $s['id'] }}">
+    <h2>{{ $s['heading'] }}</h2>
+    <ol class="timeline">@foreach($s['cards'] as $entry)<li>
+        <span class="timeline-period">{{ $entry['period'] }}</span>
+        <div><h3>{{ $entry['title'] }}</h3><p class="timeline-org">{{ $entry['org'] }}</p>@if($entry['text'])<p>{{ $entry['text'] }}</p>@endif</div>
+    </li>@endforeach</ol>
+</section>
 @elseif($s['id'] === 'about')
 <section class="studio-section section-about" id="about">
     <header class="about-heading"><p class="site-eyebrow">{{ $ui['bio'] }}</p><h2>{{ $studio['aboutTitle'] }}</h2><p class="section-lead">{{ $studio['aboutNote'] }}</p></header>

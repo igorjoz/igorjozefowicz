@@ -32,7 +32,7 @@ class IndexPageTest extends TestCase
         $this->withoutVite();
         foreach (['pl', 'en'] as $locale) {
             $this->get('/'.$locale)->assertOk()
-                ->assertSeeInOrder(['href="#contact"', 'href="#selected-work"', 'id="selected-work"', 'id="webeter"', 'id="vento"', 'id="promptlab"', 'id="problems"', 'id="offerings"', 'id="collaboration"', 'id="process"', 'id="about"', 'id="larynxai"', 'id="articles"', 'id="contact"'], false)
+                ->assertSeeInOrder(['href="#contact"', 'href="#selected-work"', 'id="selected-work"', 'id="webeter"', 'id="vento"', 'id="promptlab"', 'id="problems"', 'id="offerings"', 'id="collaboration"', 'id="testimonial"', 'id="process"', 'id="about"', 'id="larynxai"', 'id="articles"', 'id="contact"'], false)
                 ->assertDontSee('id="forcen"', false)
                 ->assertDontSee('id="maturainformatyka"', false)
                 ->assertDontSee('class="hero-mark"', false)
@@ -71,8 +71,8 @@ class IndexPageTest extends TestCase
                     ->assertSee('id="process"', false)
                     ->assertSee('id="related-project"', false)
                     ->assertInertia(fn (Assert $page) => $page
-                        ->has('sections', 9)
-                        ->where('sections.8.items', json_decode(file_get_contents(resource_path("content/$locale.json")), true)['ui']['contactPrompts']));
+                        ->has('sections', 10)
+                        ->where('sections.9.items', json_decode(file_get_contents(resource_path("content/$locale.json")), true)['ui']['contactPrompts']));
             }
             $this->get("/$locale/services/custom-applications")->assertSee('id="automation-details"', false);
             $this->get("/$locale/services/ai-integrations")->assertSee('id="data-access"', false)->assertSee('id="quality"', false);
@@ -117,6 +117,22 @@ class IndexPageTest extends TestCase
             $this->get("/$locale/services/unknown")->assertNotFound();
         }
         $this->get('/de')->assertNotFound();
+    }
+
+    public function test_recommendation_experience_and_collaboration_intro_are_shown(): void
+    {
+        $this->withoutVite();
+        foreach (['pl', 'en'] as $locale) {
+            $content = json_decode(file_get_contents(resource_path("content/$locale.json")), true);
+            $recommendation = $content['testimonials'][0];
+            $this->get("/$locale/about")->assertOk()
+                ->assertSeeInOrder(['id="about"', 'id="experience"', 'id="education"', 'id="testimonial"', 'id="contact"'], false)
+                ->assertSee('Matysart')->assertSee($recommendation['author'])
+                ->assertSee('href="'.$recommendation['href'].'"', false);
+            $this->get("/$locale/services")->assertOk()
+                ->assertSee('id="testimonial"', false)
+                ->assertSee(e($content['business']['collaboration']['intro']), false);
+        }
     }
 
     public function test_sitemap_contains_public_translations_and_excludes_drafts(): void

@@ -72,7 +72,9 @@
       "scroll": "Przewiń, żeby poznać moją pracę",
       "portraitAlt": "Artystyczny portret Igora Józefowicza",
       "published": "Opublikowano",
-      "updated": "Zaktualizowano"
+      "updated": "Zaktualizowano",
+      "testimonialEyebrow": "Rekomendacja z LinkedIn",
+      "testimonialSource": "Zobacz rekomendację na LinkedIn"
     },
     "contactPrompts": [
       "Czym zajmuje się firma?",
@@ -89,7 +91,8 @@
     "bioSummary": "Jestem niezależnym programistą. Programuję od 2018 roku, łącząc aplikacje webowe, integracje i uczenie maszynowe. Pracowałem przy projektach realizowanych w Matysart i uczyłem programowania. Współpracujesz bezpośrednio ze mną — od rozmowy o procesie po wdrożenie rozwiązania.",
     "aboutLink": "Więcej o moim doświadczeniu",
     "homeContactText": "Opisz jeden proces, który chcesz usprawnić, i napisz, z jakich narzędzi dziś korzystacie.",
-    "homeServicesNote": "Najpierw sprawdzam, czy wystarczy połączyć narzędzia, których już używacie."
+    "homeServicesNote": "Najpierw sprawdzam, czy wystarczy połączyć narzędzia, których już używacie.",
+    "testimonialsTitle": "Co mówią o współpracy ze mną"
   },
   "services": [
     {
@@ -328,7 +331,7 @@
     },
     "collaboration": {
       "heading": "Dlaczego warto ze mną współpracować?",
-      "intro": "",
+      "intro": "Projekt prowadzi od początku do końca jedna osoba: rozmawia z zespołem, projektuje rozwiązanie, pisze kod i odpowiada za wdrożenie. Bez pośredników, a decyzje techniczne wyjaśniam w języku procesów Twojej firmy.",
       "cards": [
         {
           "heading": "Bezpośrednia współpraca",
@@ -382,5 +385,63 @@
       "title": "Aplikacje biznesowe, automatyzacje i AI — oferta",
       "description": "Dedykowane aplikacje dla firm, automatyzacja procesów i integracje systemów. Zobacz zakres usług i sposób współpracy."
     }
+  },
+  "testimonials": [
+    {
+      "quote": [
+        "Miałem okazję współpracować z Igorem przy realizacji projektów i bardzo szybko stało się jasne, że jest wyjątkowo wszechstronnym i zaangażowanym developerem. Igor wyróżnia się nie tylko solidnymi umiejętnościami technicznymi, ale też dużą samodzielnością, elastycznością i gotowością do podejmowania nawet bardzo wymagających zadań.",
+        "Bez względu na to, czy chodziło o backend, frontend, poprawki architektury, refaktoryzację czy szybkie wdrażanie nowych funkcjonalności. Igor potrafił dowieźć temat od początku do końca. To mid z podejściem i umiejętnościami bliskimi seniora. Szybko się uczy, bierze odpowiedzialność i realnie odciąża zespół. Z pełnym przekonaniem polecam go do projektów, w których liczy się skuteczność, zaangażowanie i realne umiejętności."
+      ],
+      "author": "Krzysztof Lewandowski",
+      "role": "Project & Operations Manager",
+      "relation": "Bezpośredni przełożony w Matysart",
+      "date": "24 stycznia 2026",
+      "note": "",
+      "href": "https://www.linkedin.com/in/igor-jozefowicz/details/recommendations/"
+    }
+  ],
+  "about": {
+    "experienceTitle": "Doświadczenie",
+    "experience": [
+      {
+        "period": "",
+        "title": "Full Stack Developer",
+        "org": "Matysart",
+        "text": "Rozwój aplikacji webowych w Laravelu i React, w tym strona Forcen z chatbotem odpowiadającym na podstawie materiałów firmy (RAG)."
+      },
+      {
+        "period": "",
+        "title": "Nauczyciel programowania",
+        "org": "Giganci Programowania",
+        "text": "Zajęcia ze sztucznej inteligencji, Pythona, tworzenia stron internetowych i cyberbezpieczeństwa."
+      },
+      {
+        "period": "2020–2021",
+        "title": "Aplikacja webowa i sklep internetowy",
+        "org": "Vento",
+        "text": "Laravel, React, wyszukiwanie Algolia i płatności Przelewy24."
+      },
+      {
+        "period": "od 2018",
+        "title": "Własne aplikacje i projekty",
+        "org": "Webeter, PromptLab, GitHub",
+        "text": "Od pierwszych aplikacji w PHP po własne produkty z asystentami AI."
+      }
+    ],
+    "educationTitle": "Wykształcenie",
+    "education": [
+      {
+        "period": "w trakcie",
+        "title": "Informatyka — studia magisterskie",
+        "org": "Politechnika Gdańska",
+        "text": "Uczenie maszynowe, modele głębokiego uczenia i architektura oprogramowania."
+      },
+      {
+        "period": "",
+        "title": "Informatyka — inżynier",
+        "org": "Politechnika Gdańska",
+        "text": ""
+      }
+    ]
   }
 }

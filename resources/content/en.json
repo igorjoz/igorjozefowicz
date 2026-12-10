@@ -72,7 +72,9 @@
       "scroll": "Scroll to explore my work",
       "portraitAlt": "Artistic portrait of Igor Józefowicz",
       "published": "Published",
-      "updated": "Updated"
+      "updated": "Updated",
+      "testimonialEyebrow": "LinkedIn recommendation",
+      "testimonialSource": "View the recommendation on LinkedIn"
     },
     "contactPrompts": [
       "What does your company do?",
@@ -89,7 +91,8 @@
     "bioSummary": "I am an independent software engineer and have been programming since 2018. I build web applications and integrations and work on machine learning projects. My experience includes projects at Matysart and teaching programming. You work directly with me, from understanding your workflow through to delivery.",
     "aboutLink": "More about my experience",
     "homeContactText": "Tell me about one workflow you’d like to improve and the tools you use for it today.",
-    "homeServicesNote": "I start by checking whether connecting the tools you already use would be enough."
+    "homeServicesNote": "I start by checking whether connecting the tools you already use would be enough.",
+    "testimonialsTitle": "What people say about working with me"
   },
   "services": [
     {
@@ -328,7 +331,7 @@
     },
     "collaboration": {
       "heading": "How I work with you",
-      "intro": "",
+      "intro": "One person leads the project from start to finish: talks to your team, designs the solution, writes the code and is responsible for delivery. No intermediaries, and I explain technical decisions in terms of your business processes.",
       "cards": [
         {
           "heading": "Direct collaboration",
@@ -382,5 +385,63 @@
       "title": "Business applications, automation and AI — services",
       "description": "Custom business applications, workflow automation and system integrations. Explore the services and how we can work together."
     }
+  },
+  "testimonials": [
+    {
+      "quote": [
+        "I had the opportunity to work with Igor on delivering projects, and it very quickly became clear that he is an exceptionally versatile and committed developer. Igor stands out not only for his solid technical skills, but also for his strong independence, flexibility and readiness to take on even very demanding tasks.",
+        "Whether it was backend, frontend, architecture improvements, refactoring or rapidly shipping new features, Igor was able to see things through from start to finish. He is a mid-level developer with an attitude and skills close to a senior. He learns fast, takes responsibility and genuinely takes load off the team. I wholeheartedly recommend him for projects where effectiveness, commitment and real skills matter."
+      ],
+      "author": "Krzysztof Lewandowski",
+      "role": "Project & Operations Manager",
+      "relation": "Direct manager at Matysart",
+      "date": "24 January 2026",
+      "note": "Translated from Polish.",
+      "href": "https://www.linkedin.com/in/igor-jozefowicz/details/recommendations/"
+    }
+  ],
+  "about": {
+    "experienceTitle": "Experience",
+    "experience": [
+      {
+        "period": "",
+        "title": "Full Stack Developer",
+        "org": "Matysart",
+        "text": "Developing web applications in Laravel and React, including the Forcen website with a chatbot that answers from company materials (RAG)."
+      },
+      {
+        "period": "",
+        "title": "Programming teacher",
+        "org": "Coding Giants (Giganci Programowania)",
+        "text": "Classes in artificial intelligence, Python, web development and cybersecurity."
+      },
+      {
+        "period": "2020–2021",
+        "title": "Web application and online shop",
+        "org": "Vento",
+        "text": "Laravel, React, Algolia search and Przelewy24 payments."
+      },
+      {
+        "period": "since 2018",
+        "title": "Own applications and projects",
+        "org": "Webeter, PromptLab, GitHub",
+        "text": "From first PHP applications to my own products with AI assistants."
+      }
+    ],
+    "educationTitle": "Education",
+    "education": [
+      {
+        "period": "in progress",
+        "title": "Computer Science — Master’s degree",
+        "org": "Gdańsk University of Technology",
+        "text": "Machine learning, deep learning models and software architecture."
+      },
+      {
+        "period": "",
+        "title": "Computer Science — Bachelor of Engineering",
+        "org": "Gdańsk University of Technology",
+        "text": ""
+      }
+    ]
   }
 }

@@ -108,11 +108,19 @@ class SiteController extends Controller
                 array_unshift($links, ['label' => $ui['aboutLink'], 'href' => "/$locale/about"]);
             }
             $add('about', $ui['bio'], [$section === '' ? $ui['bioSummary'] : $ui['bioText']], [], $links);
+            if ($section === 'about') {
+                $about = $data['about'];
+                $add('experience', $about['experienceTitle'], kind: 'timeline', cards: $about['experience']);
+                $add('education', $about['educationTitle'], kind: 'timeline', cards: $about['education']);
+            }
         }
         if ($section === '' || $section === 'services') {
             $content = $data['business']['collaboration'];
-            $add('collaboration', $content['heading'], kind: 'cards', cards: $content['cards']);
+            $add('collaboration', $content['heading'], array_filter([$content['intro']]), kind: 'cards', cards: $content['cards']);
             $add('process', $ui['process'], [], $ui['steps']);
+        }
+        if (in_array($section, ['', 'services', 'about'], true)) {
+            $add('testimonial', $ui['testimonialsTitle'], kind: 'testimonial', cards: $data['testimonials']);
         }
         $articleHtml = null;
         $articleMetadata = null;
@@ -133,7 +141,7 @@ class SiteController extends Controller
         }
         $add('contact', $ui['contact'], [$section === '' ? $ui['homeContactText'] : $ui['contactText']], $section === '' ? [] : $ui['contactPrompts'], [['label' => $ui['cta'], 'href' => 'mailto:igor@jozefowicz.pl']]);
         if ($section === '') {
-            $order = ['project' => 0, 'problems' => 1, 'offerings' => 2, 'collaboration' => 3, 'process' => 4, 'about' => 5, 'larynxai' => 6, 'articles' => 7, 'contact' => 8];
+            $order = ['project' => 0, 'problems' => 1, 'offerings' => 2, 'collaboration' => 3, 'testimonial' => 4, 'process' => 5, 'about' => 6, 'larynxai' => 7, 'articles' => 8, 'contact' => 9];
             usort($sections, fn ($a, $b) => ($order[$a['kind']] ?? $order[$a['id']] ?? 2) <=> ($order[$b['kind']] ?? $order[$b['id']] ?? 2));
         }
         $presentation = [

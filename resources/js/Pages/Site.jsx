@@ -58,6 +58,26 @@ function ContentSection({ item: s, ui, onEmail, children, aboutPage = false }) {
             {card.href && <SiteLink className="text-link" href={card.href}>{card.linkLabel} <Arrow /></SiteLink>}
         </div>)}</div>
     </section>;
+    if (s.kind === 'testimonial') return <section className="studio-section section-testimonial reveal" id={s.id}>
+        <p className="site-eyebrow">{labels.testimonialEyebrow}</p>
+        <h2>{s.heading}</h2>
+        {s.cards.map(card => <figure className="testimonial" key={card.author}>
+            <blockquote>{card.quote.map((p, i) => <p key={i}>{p}</p>)}</blockquote>
+            <figcaption>
+                <strong>{card.author}</strong>
+                <span>{card.role} · {card.relation}</span>
+                <span>{card.date}{card.note && ` · ${card.note}`}</span>
+                <SiteLink className="text-link" href={card.href}>{labels.testimonialSource} <Arrow /></SiteLink>
+            </figcaption>
+        </figure>)}
+    </section>;
+    if (s.kind === 'timeline') return <section className={`studio-section section-timeline section-${s.id} reveal`} id={s.id}>
+        <h2>{s.heading}</h2>
+        <ol className="timeline">{s.cards.map(entry => <li key={entry.title}>
+            <span className="timeline-period">{entry.period}</span>
+            <div><h3>{entry.title}</h3><p className="timeline-org">{entry.org}</p>{entry.text && <p>{entry.text}</p>}</div>
+        </li>)}</ol>
+    </section>;
     if (s.id === 'about') return <section className="studio-section section-about reveal" id="about">
         <header className="about-heading"><p className="site-eyebrow">{ui.bio}</p><h2>{labels.aboutTitle}</h2><p className="section-lead">{labels.aboutNote}</p></header>
         <div className="about-portrait"><img src="/images/igor-portrait-640.webp" srcSet="/images/igor-portrait-320.webp 320w, /images/igor-portrait-640.webp 640w, /images/igor-portrait-960.webp 960w" sizes={`(max-width: 800px) 200px, (max-width: 1100px) 260px, ${aboutPage ? 360 : 320}px`} width="640" height="800" loading="lazy" decoding="async" alt={labels.portraitAlt} /></div>

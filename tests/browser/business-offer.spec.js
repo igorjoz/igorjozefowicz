@@ -12,7 +12,7 @@ for (const locale of ['pl', 'en']) {
         await expect(page.locator('#selected-work .technology-list, #selected-work .project-number')).toHaveCount(0);
         await expect(page.locator('#larynxai a')).toHaveAttribute('href', `/${locale}/projects/larynxai`);
         const ids = await page.locator('main section[id]').evaluateAll(sections => sections.map(section => section.id));
-        expect(ids.slice(0, 5)).toEqual(['selected-work', 'vento', 'forcen', 'problems', 'offerings']);
+        expect(ids.slice(0, 6)).toEqual(['selected-work', 'webeter', 'vento', 'promptlab', 'problems', 'offerings']);
         await page.locator('.hero-copy a[href="#selected-work"]').click();
         await expect(page).toHaveURL(new RegExp(`/${locale}#selected-work$`));
         await expect(page.locator('#selected-work-heading')).toBeInViewport();

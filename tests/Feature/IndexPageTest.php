@@ -32,12 +32,14 @@ class IndexPageTest extends TestCase
         $this->withoutVite();
         foreach (['pl', 'en'] as $locale) {
             $this->get('/'.$locale)->assertOk()
-                ->assertSeeInOrder(['href="#contact"', 'href="#selected-work"', 'id="selected-work"', 'id="vento"', 'id="forcen"', 'id="problems"', 'id="offerings"', 'id="collaboration"', 'id="process"', 'id="about"', 'id="larynxai"', 'id="articles"', 'id="contact"'], false)
+                ->assertSeeInOrder(['href="#contact"', 'href="#selected-work"', 'id="selected-work"', 'id="webeter"', 'id="vento"', 'id="promptlab"', 'id="problems"', 'id="offerings"', 'id="collaboration"', 'id="testimonial"', 'id="process"', 'id="about"', 'id="larynxai"', 'id="articles"', 'id="contact"'], false)
+                ->assertDontSee('id="forcen"', false)
+                ->assertDontSee('id="maturainformatyka"', false)
                 ->assertDontSee('class="hero-mark"', false)
                 ->assertDontSee('class="technology-list"', false)
                 ->assertSee('/images/igor-portrait-640.webp', false)
                 ->assertDontSee('/images/sculpture.svg', false)
-                ->assertInertia(fn (Assert $page) => $page->where('presentation.view', 'home')->where('sections.0.kind', 'project')->where('sections.0.id', 'vento')->where('sections.2.id', 'problems'));
+                ->assertInertia(fn (Assert $page) => $page->where('presentation.view', 'home')->where('sections.0.kind', 'project')->where('sections.0.id', 'webeter')->where('sections.1.id', 'vento')->where('sections.3.id', 'problems'));
         }
     }
 
@@ -45,7 +47,7 @@ class IndexPageTest extends TestCase
     {
         $this->withoutVite();
         foreach (['pl', 'en'] as $locale) {
-            foreach (['vento' => ['Algolia', 'Przelewy24'], 'forcen' => ['Matysart', 'RAG']] as $slug => $details) {
+            foreach (['webeter' => ['Google Calendar', 'Data Policy Engine'], 'vento' => ['Algolia', 'Przelewy24'], 'promptlab' => ['IDOR', 'OpenAI Responses API'], 'maturainformatyka' => ['Pyodide', 'sql.js'], 'forcen' => ['Matysart', 'RAG']] as $slug => $details) {
                 $this->get("/$locale/projects/$slug")->assertOk()
                     ->assertSeeInOrder($details)
                     ->assertDontSee('id="detail-4"', false)
@@ -69,8 +71,8 @@ class IndexPageTest extends TestCase
                     ->assertSee('id="process"', false)
                     ->assertSee('id="related-project"', false)
                     ->assertInertia(fn (Assert $page) => $page
-                        ->has('sections', 9)
-                        ->where('sections.8.items', json_decode(file_get_contents(resource_path("content/$locale.json")), true)['ui']['contactPrompts']));
+                        ->has('sections', 10)
+                        ->where('sections.9.items', json_decode(file_get_contents(resource_path("content/$locale.json")), true)['ui']['contactPrompts']));
             }
             $this->get("/$locale/services/custom-applications")->assertSee('id="automation-details"', false);
             $this->get("/$locale/services/ai-integrations")->assertSee('id="data-access"', false)->assertSee('id="quality"', false);
@@ -83,7 +85,7 @@ class IndexPageTest extends TestCase
     {
         $this->withoutVite();
         foreach (['pl', 'en'] as $locale) {
-            foreach (['services', 'services/custom-applications', 'services/ai-integrations', 'projects', 'projects/vento', 'projects/forcen', 'projects/larynxai', 'about', 'contact', 'articles', 'articles/custom-application', 'articles/business-system-integrations'] as $path) {
+            foreach (['services', 'services/custom-applications', 'services/ai-integrations', 'projects', 'projects/webeter', 'projects/vento', 'projects/promptlab', 'projects/maturainformatyka', 'projects/forcen', 'projects/larynxai', 'about', 'contact', 'privacy', 'articles', 'articles/custom-application', 'articles/business-system-integrations'] as $path) {
                 $this->get("/$locale/$path")->assertOk()->assertSee("/$locale/services");
             }
         }
@@ -117,11 +119,45 @@ class IndexPageTest extends TestCase
         $this->get('/de')->assertNotFound();
     }
 
+    public function test_privacy_policy_is_linked_and_analytics_waits_for_consent(): void
+    {
+        $this->withoutVite();
+        foreach (['pl', 'en'] as $locale) {
+            $content = json_decode(file_get_contents(resource_path("content/$locale.json")), true);
+            $this->get("/$locale")->assertOk()
+                ->assertSee('href="/'.$locale.'/privacy"', false)
+                ->assertDontSee('<script async src="https://www.googletagmanager.com', false)
+                ->assertSee("analytics_storage: 'denied'", false);
+            $this->get("/$locale/privacy")->assertOk()
+                ->assertSee('<h1>'.e($content['privacy']['title']).'</h1>', false)
+                ->assertSeeInOrder(['id="controller"', 'id="email"', 'id="cookies"', 'id="rights"'], false)
+                ->assertSee('_ga_LMN39KC4VT')
+                ->assertDontSee('id="contact"', false)
+                ->assertInertia(fn (Assert $page) => $page->where('description', $content['meta']['privacy']['description']));
+        }
+    }
+
+    public function test_recommendation_experience_and_collaboration_intro_are_shown(): void
+    {
+        $this->withoutVite();
+        foreach (['pl', 'en'] as $locale) {
+            $content = json_decode(file_get_contents(resource_path("content/$locale.json")), true);
+            $recommendation = $content['testimonials'][0];
+            $this->get("/$locale/about")->assertOk()
+                ->assertSeeInOrder(['id="about"', 'id="experience"', 'id="education"', 'id="testimonial"', 'id="contact"'], false)
+                ->assertSee('Matysart')->assertSee($recommendation['author'])
+                ->assertSee('href="'.$recommendation['href'].'"', false);
+            $this->get("/$locale/services")->assertOk()
+                ->assertSee('id="testimonial"', false)
+                ->assertSee(e($content['business']['collaboration']['intro']), false);
+        }
+    }
+
     public function test_sitemap_contains_public_translations_and_excludes_drafts(): void
     {
         $response = $this->get('/sitemap.xml');
         $response->assertOk()->assertHeader('Content-Type', 'application/xml')
-            ->assertSee('/pl/projects/vento')->assertSee('/en/articles/custom-application')
+            ->assertSee('/pl/projects/vento')->assertSee('/en/privacy')->assertSee('/en/articles/custom-application')
             ->assertDontSee('company-ai-assistant')->assertDontSee('first-ai-pilot');
         $this->assertNotFalse(simplexml_load_string($response->getContent()));
     }

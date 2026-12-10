@@ -27,7 +27,9 @@ doświadczenia w każdej branży ani organizacji zespołu, którego autor nie po
 
 Przykłady usług opisują możliwe zastosowania, a nie nowe realizacje. Korzyści
 w sekcji problemów są możliwościami, nie zmierzonymi rezultatami projektów.
-Nie dodano terminów dostępności, bezpłatnych konsultacji, referencji ani wskaźników.
+Nie dodano terminów dostępności, bezpłatnych konsultacji ani wskaźników. Jedyna
+referencja to rekomendacja Krzysztofa Lewandowskiego (bezpośredni przełożony w Matysart)
+przepisana dosłownie z LinkedIn, z linkiem do źródła; wersja EN jest oznaczona jako tłumaczenie.
 
 Vento: prace programistyczne przy aplikacji, sklepie i integracjach; nie deklarujemy
 samodzielnego autorstwa całego systemu ani charakteru umowy. Forcen: zachowano

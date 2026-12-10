@@ -139,7 +139,7 @@ export default function Site({ locale, section, title, metaTitle = title, descri
                 <div className="hero-copy">
                     <h1>{ui.hero}</h1>
                     <p className="hero-intro">{ui.intro}</p>
-                    <div className="site-actions"><SiteLink className="site-button" href="#contact">{ui.cta}</SiteLink><SiteLink className="text-link" href="#selected-work">{ui.work}</SiteLink></div>
+                    <div className="site-actions"><SiteLink className="site-button" href="#contact"><span>{ui.cta}</span><span className="site-button-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" /></svg></span></SiteLink><SiteLink className="text-link" href="#selected-work">{ui.work}</SiteLink></div>
                 </div>
             </section> : <section className={`page-hero ${project ? 'project-detail-hero' : ''} ${project?.headline ? 'featured-detail' : ''}`}>
                 <div><p className="site-eyebrow">Igor Józefowicz / {project ? labels.project : 'Web & AI'}</p><h1>{project?.headline ?? title}</h1>
